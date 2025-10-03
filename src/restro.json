@@ -1,0 +1,76 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "Tandoori Tales",
+      "cuisines": ["North Indian", "Mughlai"],
+      "rating": 4.2,
+      "eta": "30 mins",
+      "image": "https://i.pinimg.com/originals/4d/5d/1d/4d5d1d0aa03667b91da26912a93b790c.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Pizza Palace",
+      "cuisines": ["Italian", "Pizza"],
+      "rating": 4.5,
+      "eta": "25 mins",
+      "image": "https://tse4.mm.bing.net/th/id/OIP.h7pv2mpF3ft828IRV2v5PQHaEo?pid=Api&P=0&h=180"
+    },
+    {
+      "id": 3,
+      "name": "Sushi World",
+      "cuisines": ["Japanese", "Asian"],
+      "rating": 4.7,
+      "eta": "40 mins",
+      "image": "https://buddymantra.com/wp-content/uploads/2020/08/ssss-1024x680.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Burger Hub",
+      "cuisines": ["Fast Food", "American"],
+      "rating": 4.1,
+      "eta": "20 mins",
+      "image": "https://www.foodandhome.co.za/wp-content/uploads/2022/06/pexels-rajesh-tp-1633578-scaled.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Curry Express",
+      "cuisines": ["Indian", "Biryani"],
+      "rating": 4.3,
+      "eta": "35 mins",
+      "image": "https://images.squarespace-cdn.com/content/v1/612d4825ee7c3b7ba3e215b7/33a0e76c-d670-4bd8-b150-64b450896b99/Delicious+food.png"
+    },
+    {
+      "id": 6,
+      "name": "Green Bowl",
+      "cuisines": ["Healthy", "Salads"],
+      "rating": 4.0,
+      "eta": "22 mins",
+      "image": "https://tse3.mm.bing.net/th/id/OIP.fVteXNVbJejGLybVXCmQBwHaE8?pid=Api&P=0&h=180"
+    },
+    {
+      "id": 7,
+      "name": "Pasta Fiesta",
+      "cuisines": ["Italian", "Continental"],
+      "rating": 4.6,
+      "eta": "28 mins",
+      "image": "https://tse4.mm.bing.net/th/id/OIP.h7pv2mpF3ft828IRV2v5PQHaEo?pid=Api&P=0&h=180"
+    },
+    {
+      "id": 8,
+      "name": "Dimsum Corner",
+      "cuisines": ["Chinese", "Asian"],
+      "rating": 4.4,
+      "eta": "32 mins",
+      "image": "https://images.squarespace-cdn.com/content/v1/612d4825ee7c3b7ba3e215b7/33a0e76c-d670-4bd8-b150-64b450896b99/Delicious+food.png"
+    },
+    {
+      "id": 9,
+      "name": "Sweet Tooth",
+      "cuisines": ["Desserts", "Bakery"],
+      "rating": 4.8,
+      "eta": "18 mins",
+      "image": "https://tse1.mm.bing.net/th/id/OIP.mKG-hG9TKSHV79koux6aZQHaE7?pid=Api&P=0&h=180"
+    }
+  ]
+}
