@@ -20,7 +20,7 @@ const Shimmer = () => {
 }
 
 
-const Restaurants = ({ search, location}) => {
+const Restaurants = ({ search, location1}) => {
     const [res, Setres] = useState("");
     useEffect(() => {
         setTimeout(() => {
@@ -42,8 +42,8 @@ const Restaurants = ({ search, location}) => {
     return (
         <>
             <div className="locationSelected">
-                {console.log("location -----------", location)}
-                Location - {location}
+                {console.log("location -----------", location1)}
+                Location - {location1}
             </div>
             <div className="restaurants-container">
 

@@ -1,33 +1,54 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import axios from "axios"
 
-const SearchLocation = () => {
-    const [location, Setlocation] = useState("")
+const SearchLocation = ({ location1, Setlocation }) => {
+    const [inputlocation, Setinputlocation] = useState(location1)
     const [result, Setresult] = useState([])
     const [showresults, Setshowresults] = useState(false)
-
-    const handlechange = async (e) => {
+    const timer = useRef(null)
+    const handlechange = (e) => {
         const value = e.target.value
-        Setlocation(value)
+        Setinputlocation(value)
+        clearTimeout(timer.current)
+        timer.current = setTimeout(async () => {
+            if (value.trim().length < 2) {
+                Setresult([])
+                Setshowresults(false)
+                return
+            }
 
-        if (value.trim().length < 2) {
-            Setresult([])
-            Setshowresults(false)
-            return
-        }
+            const res = await axios.get(
+                `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${value}`
+            )
 
-        const res = await axios.get(
-            `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${value}`
-        )
+            if (res.data.length > 0) {
+                Setresult(res.data)
+                Setshowresults(true)
+            } else {
+                Setresult([])
+                Setshowresults(false)
+            }
+        }, 300);
 
-        if (res.data.length > 0) {
-            Setresult(res.data)
-            Setshowresults(true)
-        } else {
-            Setresult([])
-            Setshowresults(false)
-        }
     }
+
+    const handleSelectedresult = (place) => {
+        Setlocation(place.display_name)
+        Setinputlocation(place.display_name)
+        Setshowresults(false)
+    }
+
+    const handlenter = (e) => {
+        if (e.key === "Enter") {
+            if (inputlocation.length > 1 && result.length > 0) {
+                Setlocation(result[0].display_name)
+                Setinputlocation(result[0].display_name)
+            }
+            Setshowresults(false)
+        }
+
+    }
+
 
 
 
@@ -60,16 +81,19 @@ const SearchLocation = () => {
                 type="text"
                 name="loc"
                 id="place"
-                value={location}
+                value={inputlocation}
                 onChange={handlechange}
                 autoComplete="off"
                 placeholder="City......"
-                onFocus={() =>{if(location.length>2){Setshowresults(true)}} }
+                onFocus={() => { if (inputlocation.length > 2) { Setshowresults(true) } }}
                 onBlur={() => setTimeout(() => Setshowresults(false), 200)}
+                onKeyDown={handlenter}
             />
             <div className={`results ${!showresults ? "resHide" : ""}`}>
                 {result.map((place, idx) => (
-                    <div className="res" key={idx} onClick={(e) => { Setlocation(place.display_name) }}>{place.display_name}</div>
+                    <div className="res" key={idx} onClick={() => handleSelectedresult(place)}>
+                        {place.display_name}
+                    </div>
                 )
                 )}
             </div>
@@ -77,9 +101,9 @@ const SearchLocation = () => {
     )
 }
 
-const Banner = ({search, setsearch}) => {
-    
-    const handlechange = (e)=>{
+const Banner = ({ search, setsearch, location1, Setlocation }) => {
+
+    const handlechange = (e) => {
         setsearch(e.target.value)
     }
     return (
@@ -93,17 +117,17 @@ const Banner = ({search, setsearch}) => {
                 Order food & groceries. Discover best restaurants. Swiggy it!
             </div>
             <div className="location">
-                <SearchLocation />
+                <SearchLocation location1={location1} Setlocation={Setlocation} />
                 <input type="text" id="enter-food-res" placeholder="Search for Restaurant"
-                 value={search}
-                 onChange={handlechange}
-                 />
+                    value={search}
+                    onChange={handlechange}
+                />
             </div>
             <img
                 src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
                 alt=""
                 className="rightImg"
-            /> 
+            />
         </section>
     )
 }
