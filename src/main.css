@@ -91,6 +91,7 @@ ul li a {
     display: flex;
     gap: 50px;
     width: 300px;
+    z-index: 1;
 }
 
 #place {

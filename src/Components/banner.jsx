@@ -77,10 +77,10 @@ const SearchLocation = () => {
     )
 }
 
-const Banner = () => {
-    const [value, setvalue] = useState('')
+const Banner = ({search, setsearch}) => {
+    
     const handlechange = (e)=>{
-        setvalue(e.target.value)
+        setsearch(e.target.value)
     }
     return (
         <section className="banner">
@@ -95,7 +95,7 @@ const Banner = () => {
             <div className="location">
                 <SearchLocation />
                 <input type="text" id="enter-food-res" placeholder="Search for Restaurant"
-                 value={value}
+                 value={search}
                  onChange={handlechange}
                  />
             </div>
@@ -103,7 +103,7 @@ const Banner = () => {
                 src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
                 alt=""
                 className="rightImg"
-            />
+            /> 
         </section>
     )
 }
